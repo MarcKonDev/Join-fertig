@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            if (sessionStorage.getItem("userLoggedIn") !== "true") {
+                document.documentElement.style.visibility = "hidden";
+                window.location.replace("index.html");
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="./assets/img/join.svg">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/style_top_menu.css" />
+    <link rel="stylesheet" href="styles/button.css">
+    <link rel="stylesheet" href="styles/add_task_style.css">
+    <link rel="stylesheet" href="styles/style_contacts.css">
+    <script src="./JS/shared/storage.js" defer></script>
+    <script src="./JS/shared/ui-helpers.js" defer></script>
+    <script src="./JS/shared/ui-toasts.js" defer></script>
+    <script src="./JS/auth/auth_guard.js" defer></script>
+    <script src="./JS/tasks/task_form_validation.js" defer></script>
+    <script src="./JS/tasks/task_form_mount.js" defer></script>
+    <script src="./JS/contacts/contacts_formValidation.js" defer></script>
+    <script src="./JS/contacts/contacts_addUsers.js" defer></script>
+    <script src="./JS/contacts/contacts_init.js" defer></script>
+    <script src="./JS/shared/script.js" defer></script>
+    <script src="./JS/contacts/contacts_misc.js" defer></script>
+    <script src="./JS/contacts/contacts_userManagement.js" defer></script>
+    <script src="./JS/shared/utils.js" defer></script>
+    <script src="./JS/shared/fetch.js" defer></script>
+    <script src="./JS/shared/icons_functions.js" defer></script>
+    <script src="./JS/shared/icons_svg.js" defer></script>
+    <script src="./JS/shared/icons_misc.js" defer></script>
+    <script src="./JS/shared/templates.js" defer></script>
+    <script src="https://www.w3schools.com/lib/w3.js"></script>
+    <title>Join - Contacts</title>
+</head>
+
+<body data-page="contacts" onload="initContacts()">
+    <div class="display_grid">
+        <header class="header_join">
+            <div w3-include-html="partials/top_menu.html"></div>
+        </header>
+        <div class="navbar_shell" w3-include-html="partials/navbar.html"></div>
+
+        <main class="main_content contacts_layout">
+            <div class="title_box">
+                <div class="contacts_title">Contacts</div>
+                <button type="button" class="back_to_list inline mobil_only" aria-label="Back">
+                    <svg width="24" height="23" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M5.05757 9.78471H22.2349C23.0841 9.78471 23.7725 10.4731 23.7725 11.3222C23.7725 12.1714 23.0841 12.8598 22.2349 12.8598H5.05757L12.2179 20.0201C12.8182 20.6205 12.8182 21.5938 12.2179 22.1942C11.6175 22.7945 10.6442 22.7945 10.0438 22.1942L0.586088 12.7365C-0.19496 11.9554 -0.19496 10.6891 0.586088 9.90803L10.0438 0.45032C10.6442 -0.150035 11.6175 -0.150035 12.2179 0.45032C12.8182 1.05068 12.8182 2.02404 12.2179 2.6244L5.05757 9.78471Z"
+                            fill="#29ABE2" />
+                    </svg>
+                </button>
+                <div class="contacts_subtitle">Better with a team</div>
+                <div class="contacts_subtitle_line_responsive"></div>
+            </div>
+
+            <!-- Adress list / left side -->
+            <div class="shadow"></div>
+            <section class="contact_list_sect">
+                <div class="add_contact_btn">
+                    <button id="open_add_user_modal" class="default-button btn_wide">Add new contact
+                        <svg width="30" height="21" viewBox="0 0 30 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M23.9961 12.9111C23.6802 12.9111 23.4167 12.8046 23.2056 12.5917C22.9945 12.3787 22.8889 12.1148 22.8889 11.8V8.68887H19.7778C19.463 8.68887 19.1991 8.58201 18.9861 8.3683C18.7731 8.15459 18.6667 7.88978 18.6667 7.57387C18.6667 7.25796 18.7731 6.99444 18.9861 6.78333C19.1991 6.57222 19.463 6.46667 19.7778 6.46667H22.8889V3.35553C22.8889 3.04073 22.9958 2.77684 23.2095 2.56387C23.4232 2.35091 23.688 2.24443 24.0039 2.24443C24.3198 2.24443 24.5833 2.35091 24.7944 2.56387C25.0055 2.77684 25.1111 3.04073 25.1111 3.35553V6.46667H28.2222C28.537 6.46667 28.8009 6.57352 29.0139 6.78723C29.2269 7.00095 29.3333 7.26576 29.3333 7.58167C29.3333 7.89758 29.2269 8.16109 29.0139 8.3722C28.8009 8.58331 28.537 8.68887 28.2222 8.68887H25.1111V11.8C25.1111 12.1148 25.0042 12.3787 24.7905 12.5917C24.5768 12.8046 24.312 12.9111 23.9961 12.9111ZM10.6667 10.2222C9.2 10.2222 7.98148 9.73702 7.0111 8.76667C6.04074 7.79629 5.55557 6.57777 5.55557 5.1111C5.55557 3.64443 6.04074 2.42592 7.0111 1.45557C7.98148 0.485189 9.2 0 10.6667 0C12.1333 0 13.3519 0.485189 14.3222 1.45557C15.2926 2.42592 15.7778 3.64443 15.7778 5.1111C15.7778 6.57777 15.2926 7.79629 14.3222 8.76667C13.3519 9.73702 12.1333 10.2222 10.6667 10.2222ZM1.1111 20.9111C0.7963 20.9111 0.532411 20.8046 0.319433 20.5917C0.106478 20.3787 0 20.1148 0 19.8V17.5778C0 16.8074 0.198144 16.1056 0.594433 15.4722C0.990745 14.8389 1.53334 14.363 2.22223 14.0444C3.79261 13.3259 5.24697 12.8093 6.5853 12.4944C7.92366 12.1796 9.28291 12.0222 10.6631 12.0222C12.0432 12.0222 13.4037 12.1796 14.7444 12.4944C16.0852 12.8093 17.5333 13.3259 19.0889 14.0444C19.7778 14.3778 20.3241 14.8574 20.7278 15.4833C21.1315 16.1093 21.3333 16.8074 21.3333 17.5778V19.8C21.3333 20.1148 21.2269 20.3787 21.0139 20.5917C20.8009 20.8046 20.537 20.9111 20.2222 20.9111H1.1111ZM2.2222 18.6889H19.1111V17.5778C19.1111 17.2593 19.0315 16.9593 18.8722 16.6778C18.713 16.3963 18.4741 16.1852 18.1556 16.0444C16.7185 15.3407 15.4296 14.8648 14.2889 14.6167C13.1481 14.3685 11.9407 14.2444 10.6667 14.2444C9.3926 14.2444 8.18519 14.3722 7.04443 14.6278C5.9037 14.8833 4.60741 15.3555 3.15557 16.0444C2.86666 16.1852 2.63887 16.3963 2.4722 16.6778C2.30553 16.9593 2.2222 17.2593 2.2222 17.5778V18.6889ZM10.6667 8C11.4889 8 12.1759 7.72408 12.7278 7.17223C13.2796 6.62037 13.5556 5.93332 13.5556 5.1111C13.5556 4.28888 13.2796 3.60184 12.7278 3.05C12.1759 2.49813 11.4889 2.2222 10.6667 2.2222C9.84445 2.2222 9.15741 2.49813 8.60557 3.05C8.0537 3.60184 7.77777 4.28888 7.77777 5.1111C7.77777 5.93332 8.0537 6.62037 8.60557 7.17223C9.15741 7.72408 9.84445 8 10.6667 8Z"
+                                fill="white" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="contact_list_item" class="contact_list_item">
+                    <div class="first_letter">A</div>
+
+                    <div class="contact_list_card d_none">
+                        <div class="contact_list_content">
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="contact_details_sect" id="contact_details_sect"></section>
+
+            <!-- Mobile Menue Floating Action Button -->
+            <button class="add_contact_btn_responsive" type="button" aria-label="Add" id="open_add_user_modal2">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#filter0_d_71395_11112)">
+                        <rect x="4" width="56" height="56" rx="28" fill="#2A3647"/>
+                        <rect x="4.5" y="0.5" width="55" height="55" rx="27.5" stroke="#2A3647"/>
+                        <mask id="mask0_71395_11112" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="16" y="12"
+                            width="32" height="32">
+                            <rect x="16" y="12" width="32" height="32" fill="#D9D9D9" />
+                        </mask>
+                        <g mask="url(#mask0_71395_11112)">
+                            <path
+                                d="M41.3291 30.6667C41.0132 30.6667 40.7497 30.5602 40.5386 30.3473C40.3275 30.1343 40.2219 29.8704 40.2219 29.5556V26.4445H37.1108C36.796 26.4445 36.5321 26.3376 36.3191 26.1239C36.1062 25.9102 35.9997 25.6454 35.9997 25.3295C35.9997 25.0136 36.1062 24.7501 36.3191 24.5389C36.5321 24.3278 36.796 24.2223 37.1108 24.2223H40.2219V21.1111C40.2219 20.7963 40.3288 20.5325 40.5425 20.3195C40.7562 20.1065 41.021 20 41.3369 20C41.6528 20 41.9163 20.1065 42.1274 20.3195C42.3386 20.5325 42.4441 20.7963 42.4441 21.1111V24.2223H45.5552C45.87 24.2223 46.1339 24.3291 46.3469 24.5428C46.5599 24.7566 46.6663 25.0214 46.6663 25.3373C46.6663 25.6532 46.5599 25.9167 46.3469 26.1278C46.1339 26.3389 45.87 26.4445 45.5552 26.4445H42.4441V29.5556C42.4441 29.8704 42.3373 30.1343 42.1235 30.3473C41.9098 30.5602 41.645 30.6667 41.3291 30.6667ZM27.9997 27.9778C26.533 27.9778 25.3145 27.4926 24.3441 26.5223C23.3738 25.5519 22.8886 24.3334 22.8886 22.8667C22.8886 21.4 23.3738 20.1815 24.3441 19.2112C25.3145 18.2408 26.533 17.7556 27.9997 17.7556C29.4663 17.7556 30.6849 18.2408 31.6552 19.2112C32.6256 20.1815 33.1108 21.4 33.1108 22.8667C33.1108 24.3334 32.6256 25.5519 31.6552 26.5223C30.6849 27.4926 29.4663 27.9778 27.9997 27.9778ZM18.4441 38.6667C18.1293 38.6667 17.8654 38.5602 17.6524 38.3473C17.4395 38.1343 17.333 37.8704 17.333 37.5556V35.3334C17.333 34.563 17.5312 33.8612 17.9274 33.2279C18.3238 32.5945 18.8664 32.1186 19.5552 31.8C21.1256 31.0815 22.58 30.5649 23.9183 30.25C25.2567 29.9352 26.6159 29.7779 27.9961 29.7779C29.3763 29.7779 30.7367 29.9352 32.0774 30.25C33.4182 30.5649 34.8663 31.0815 36.4219 31.8C37.1108 32.1334 37.6571 32.613 38.0608 33.2389C38.4645 33.8649 38.6663 34.563 38.6663 35.3334V37.5556C38.6663 37.8704 38.5599 38.1343 38.3469 38.3473C38.1339 38.5602 37.87 38.6667 37.5552 38.6667H18.4441ZM19.5552 36.4445H36.4441V35.3334C36.4441 35.0149 36.3645 34.7149 36.2052 34.4334C36.046 34.1519 35.8071 33.9408 35.4886 33.8C34.0515 33.0963 32.7626 32.6204 31.6219 32.3723C30.4812 32.1241 29.2737 32 27.9997 32C26.7256 32 25.5182 32.1278 24.3774 32.3834C23.2367 32.6389 21.9404 33.1112 20.4886 33.8C20.1997 33.9408 19.9719 34.1519 19.8052 34.4334C19.6385 34.7149 19.5552 35.0149 19.5552 35.3334V36.4445ZM27.9997 25.7556C28.8219 25.7556 29.5089 25.4797 30.0608 24.9278C30.6126 24.376 30.8886 23.6889 30.8886 22.8667C30.8886 22.0445 30.6126 21.3575 30.0608 20.8056C29.5089 20.2537 28.8219 19.9778 27.9997 19.9778C27.1775 19.9778 26.4904 20.2537 25.9386 20.8056C25.3867 21.3575 25.1108 22.0445 25.1108 22.8667C25.1108 23.6889 25.3867 24.376 25.9386 24.9278C26.4904 25.4797 27.1775 25.7556 27.9997 25.7556Z"
+                                fill="white" />
+                        </g>
+                    </g>
+                    <defs>
+                        <filter id="filter0_d_71395_11112" x="0" y="0" width="64" height="64"
+                            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                            <feColorMatrix in="SourceAlpha" type="matrix"
+                                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                            <feOffset dy="4" />
+                            <feGaussianBlur stdDeviation="2" />
+                            <feComposite in2="hardAlpha" operator="out" />
+                            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_71395_11112" />
+                            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_71395_11112"
+                                result="shape" />
+                        </filter>
+                    </defs>
+                </svg>
+            </button>
+
+            <button id="open_edit_delete_menu" class="add_contact_btn_responsive mobile_contact_menu" type="button"
+                aria-label="Options">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#filter0_d_71395_11113)">
+                        <rect x="1" width="56" height="56" rx="27" fill="#2A3647"/>
+                        <rect x="4.5" y="1" width="53.125" height="54.5" rx="28" stroke="#2A3647"/>
+                        <mask id="mask0_71395_11113" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="16" y="12"
+                            width="32" height="32">
+                            <rect x="16" y="12" width="32" height="32" fill="#D9D9D9" />
+                        </mask>
+                        <g mask="url(#mask0_71395_11113)">
+                            <g transform="translate(28, 16) scale(1, 1)">
+                                <path
+                                    d="M2.66667 21.3333C1.93333 21.3333 1.30556 21.0722 0.783333 20.55C0.261111 20.0278 0 19.4 0 18.6667C0 17.9333 0.261111 17.3056 0.783333 16.7833C1.30556 16.2611 1.93333 16 2.66667 16C3.4 16 4.02778 16.2611 4.55 16.7833C5.07222 17.3056 5.33333 17.9333 5.33333 18.6667C5.33333 19.4 5.07222 20.0278 4.55 20.55C4.02778 21.0722 3.4 21.3333 2.66667 21.3333ZM2.66667 13.3333C1.93333 13.3333 1.30556 13.0722 0.783333 12.55C0.261111 12.0278 0 11.4 0 10.6667C0 9.93333 0.261111 9.30556 0.783333 8.7833C1.30556 8.26111 1.93333 8 2.66667 8C3.4 8 4.02778 8.26111 4.55 8.7833C5.07222 9.30556 5.33333 9.93333 5.33333 10.6667C5.33333 11.4 5.07222 12.0278 4.55 12.55C4.02778 13.0722 3.4 13.3333 2.66667 13.3333ZM2.66667 5.33333C1.93333 5.33333 1.30556 5.07222 0.783333 4.55C0.261111 4.02778 0 3.4 0 2.66667C0 1.93333 0.261111 1.30556 0.783333 0.783333C1.30556 0.261111 1.93333 0 2.66667 0C3.4 0 4.02778 0.261111 4.55 0.783333C5.07222 1.30556 5.33333 1.93333 5.33333 2.66667C5.33333 3.4 5.07222 4.02778 4.55 4.55C4.02778 5.07222 3.4 5.33333 2.66667 5.33333Z"
+                                    fill="white" />
+                            </g>
+                        </g>
+                    </g>
+                    <defs>
+                        <filter id="filter0_d_71395_11113" x="0" y="0" width="64" height="64"
+                            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                            <feColorMatrix in="SourceAlpha" type="matrix"
+                                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                            <feOffset dy="4" />
+                            <feGaussianBlur stdDeviation="2" />
+                            <feComposite in2="hardAlpha" operator="out" />
+                            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_71395_11113" />
+                            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_71395_11113"
+                                result="shape" />
+                        </filter>
+                    </defs>
+                </svg>
+            </button>
+
+            <div id="mobile_edit_delete_menu" class="mobile_edit_delete_menu" aria-hidden="true">
+                <button type="button" id="mobile_menu_edit" class="mobile_menu_item">
+                    <span class="svg-icon" data-icon="editPencil" data-w="18" data-h="18"></span>
+                    <span>Edit</span>
+                </button>
+                <button type="button" id="mobile_menu_delete" class="mobile_menu_item is-delete">
+                    <span class="svg-icon" data-icon="recyBin" data-w="18" data-h="18"></span>
+                    <span>Delete</span>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+
+    <dialog class="overlay_backdrop modal" id="add_contact_modal">
+        <div class="edit_contact_overlay contact_modal_content" id="contact_modal_host">
+            <aside class="overlay_left">
+
+                <button type="button" class="modal_close btn_close_modal" id="modal_close" aria-label="Close">
+                    <span class="svg-icon" data-icon="delCross" data-w="20" data-h="20"></span>
+                </button>
+
+                <span class="svg-icon is-muted contacts_modal_icon" data-icon="join_logo" data-w="54"
+                    data-h="66"></span>
+                <h2>Add Contact</h2>
+                <h4>Tasks are better with a team!</h4>
+                <div class="divider"></div>
+            </aside>
+            <div class="user_avatar_large_responsive">
+                <span class="svg-icon" data-icon="person" data-w="42" data-h="42"></span>
+            </div>
+            <main class="overlay_right">
+                <div class="user_avatar_large user_avatar_large_modal">
+                    <span class="svg-icon" data-icon="person" data-w="42" data-h="42"></span>
+                </div>
+
+                <form id="contact_form" class="edit_contact_fields" action="/contacts" method="post" novalidate>
+                    <div class="input-wrapper">
+                        <input class="standard_input_box" type="text" id="user_name" name="user_name" placeholder="Name"
+                            required>
+                        <span class="svg-icon is-muted input_icon" data-icon="person" data-w="24" data-h="24"></span>
+                        <span class="warning_text" id="warning_contact_name_required">Please enter a name.</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input class="standard_input_box" type="email" id="user_email" name="user_email"
+                            placeholder="Email" required>
+                        <span class="svg-icon is-muted input_icon" data-icon="mail" data-w="24" data-h="20"></span>
+                        <span class="warning_text" id="warning_contact_email_invalid">Please enter a valid email
+                            address.</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input class="standard_input_box" type="tel" id="user_phone" name="user_phone"
+                            placeholder="Phone" required>
+                        <span class="svg-icon is-muted input_icon" data-icon="phone" data-w="24" data-h="24"></span>
+                        <span class="warning_text" id="warning_contact_phone_invalid">Please enter a valid phone
+                            number.</span>
+                    </div>
+                    <div class="edit_contact_btn">
+                        <button id="clear_contact_form" class="clear_button" type="button">Cancel</button>
+                        <button type="submit" class="default_button">Create Contact
+                            <span class="button_icon" data-icon="checkMark" data-w="15" data-h="11"></span>
+                        </button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </dialog>
+
+    <dialog class="overlay_backdrop modal" id="edit_contact_modal">
+        <div class="edit_contact_overlay contact_modal_content" id="edit_contact_modal_host">
+            <aside class="overlay_left">
+                <button type="button" class="modal_close btn_close_modal" id="edit_modal_close" aria-label="Close">
+                    <span class="svg-icon" data-icon="delCross" data-w="20" data-h="20"></span>
+                </button>
+                <span class="svg-icon is-muted contacts_modal_icon" data-icon="join_logo" data-w="54"
+                    data-h="66"></span>
+                <h2>Edit Contact</h2>
+                <div class="divider"></div>
+            </aside>
+            <div class="user_avatar_large_responsive">
+                <span class="svg-icon" data-icon="person" data-w="42" data-h="42"></span>
+            </div>
+            <main class="overlay_right">
+                <div class="user_avatar_large user_avatar_large_modal" id="user_avatar_edit" style="background: grey;">
+                    <span class="svg-icon" data-icon="person" data-w="42" data-h="42"></span>
+                </div>
+
+                <form id="edit_contact_form" class="edit_contact_fields" action="/contacts" method="post" novalidate>
+
+                    <div class="input-wrapper">
+                        <input class="standard_input_box" type="text" id="edit_user_name" name="user_name"
+                            placeholder="Name" required>
+
+                        <span class="svg-icon is-muted input_icon" data-icon="person" data-w="24" data-h="24"></span>
+                        <span class="warning_text" id="warning_edit_name_required">Please enter a name.</span>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <input class="standard_input_box" type="email" id="edit_user_email" name="user_email"
+                            placeholder="Email" required>
+
+                        <span class="svg-icon is-muted input_icon" data-icon="mail" data-w="24" data-h="20"></span>
+                        <span class="warning_text" id="warning_edit_email_invalid">Please enter a valid email
+                            address.</span>
+                    </div>
+
+                    <div class="input-wrapper">
+
+                        <input class="standard_input_box" type="tel" id="edit_user_phone" name="user_phone"
+                            placeholder="Phone" required>
+                        <span class="svg-icon is-muted input_icon" data-icon="phone" data-w="24" data-h="24"></span>
+                        <span class="warning_text" id="warning_edit_phone_invalid">Please enter a valid phone
+                            number.</span>
+                    </div>
+                    <div class="edit_contact_btn">
+                        <button id="delete_contact_btn" class="clear_button">Delete</button>
+                        <button type="submit" class="default_button">
+                            Save
+                            <span class="button_icon" data-icon="checkMark" data-w="15" data-h="11"></span>
+                        </button>
+                    </div>
+
+                </form>
+            </main>
+        </div>
+    </dialog>
+
+    <dialog class="overlay_backdrop modal" id="confirm_delete_contact_modal"
+        aria-labelledby="confirm_delete_contact_title">
+        <div class="delete_confirm_modal" role="alertdialog" aria-modal="true"
+            aria-labelledby="confirm_delete_contact_title" aria-describedby="confirm_delete_contact_text">
+            <button type="button" class="modal_close btn_close_modal" id="confirm_delete_contact_close"
+                aria-label="Close">x</button>
+            <h3 id="confirm_delete_contact_title">Delete contact?</h3>
+            <p id="confirm_delete_contact_text">This action cannot be undone.</p>
+            <div class="delete_confirm_actions">
+                <button type="button" class="clear_button" id="cancel_delete_contact_btn">Cancel</button>
+                <button type="button" class="default_button delete_confirm_btn"
+                    id="confirm_delete_contact_btn">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast_contact_added" class="toast_overlay" aria-hidden="true" data-hold-ms="3500">
+        <div class="toast_box" data-toast-box>
+            Contact successfully created
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener("load", () => {
+            w3.includeHTML(() => {
+                window.renderIcons(document);
+                window.initPage();
+                window.setActiveNavLink();
+            });
+        });
+    </script>
+</body>
+
+</html>

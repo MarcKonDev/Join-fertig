@@ -1,0 +1,9 @@
+design/
+desktop.ini
+*.bak
+*.env
+*.vscode
+*.DS_Store
+_archive
+up.bat
+up.sh
